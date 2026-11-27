@@ -50,6 +50,17 @@ score is kept in the browser.
 
 ![The splash before the game](images/screenshot-splash.png)
 
+## The coin slot
+
+An Arcade Phantasm cabinet:
+
+- **C** inserts a coin. Coins are free and endless, so honest players pretend they're real money.
+- A game costs one coin to start.
+- When you run out of lives, **CONTINUE?** counts down from 10. A coin buys a life and you carry on right where
+  you were.
+- Credits carry over from one Arcade Phantasm cabinet to the next.
+- On a phone, tap **COIN**.
+
 ## The look
 
 Glowing blocks in the Cursed colours (a pink comet with a white head, blue stardust, acid-green invaders) over a

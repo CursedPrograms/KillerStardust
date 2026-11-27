@@ -267,7 +267,22 @@
     nextDir = { x: x, y: y };
   }
 
+  // the coin slot (coin.js): a coin to start, a coin to carry on
+  Cabinet.init({
+    over: function () { return started && state === "over"; },
+    idle: function () { return !started || state === "over"; },
+    resume: function () {
+      player.x = Math.floor(COLS / 2); player.y = Math.floor(ROWS / 2);
+      player.dir = { x: 1, y: 0 }; nextDir = player.dir;
+      player.tail = [{ x: player.x, y: player.y }];          // the tail grows back to its length
+      invaders = invaders.filter(function (v) { return Math.abs(v.x - player.x) > 6 || Math.abs(v.y - player.y) > 6; });
+      lastStep = lastWave = performance.now();
+      state = "playing";
+    }
+  });
+
   function start() {
+    if (!Cabinet.pay()) return;
     started = true;
     splash.classList.add("gone");
     document.body.classList.add("playing");
@@ -282,7 +297,7 @@
     else if (k === "arrowdown" || k === "s") turn(0, 1);
     else if (k === "arrowleft" || k === "a") turn(-1, 0);
     else if (k === "arrowright" || k === "d") turn(1, 0);
-    else if ((k === " " || k === "r") && state === "over") reset();
+    else if ((k === " " || k === "r") && state === "over" && Cabinet.pay()) reset();
     else if (k === "p" && state !== "over") {
       state = state === "paused" ? "playing" : "paused";
       lastStep = lastWave = performance.now();
@@ -295,7 +310,7 @@
   canvas.addEventListener("touchstart", function (e) {
     touch = { x: e.touches[0].clientX, y: e.touches[0].clientY };
     if (!started) { start(); touch = null; return; }
-    if (state === "over") reset();
+    if (state === "over" && Cabinet.pay()) reset();
   }, { passive: true });
   canvas.addEventListener("touchend", function (e) {
     if (!touch) return;
